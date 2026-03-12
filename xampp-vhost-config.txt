@@ -1,0 +1,28 @@
+# XAMPP Virtual Host Configuration
+# Add this to: C:\xampp\apache\conf\extra\httpd-vhosts.conf
+
+# Main domain
+<VirtualHost *:80>
+    ServerName education.test
+    DocumentRoot "C:/Users/hg/PROJECTS/testprojects/BAE/national-education-system/public"
+    
+    <Directory "C:/Users/hg/PROJECTS/testprojects/BAE/national-education-system/public">
+        AllowOverride All
+        Require all granted
+    </Directory>
+</VirtualHost>
+
+# Wildcard for all subdomains
+<VirtualHost *:80>
+    ServerName education.test
+    ServerAlias *.education.test
+    DocumentRoot "C:/Users/hg/PROJECTS/testprojects/BAE/national-education-system/public"
+    
+    <Directory "C:/Users/hg/PROJECTS/testprojects/BAE/national-education-system/public">
+        AllowOverride All
+        Require all granted
+    </Directory>
+</VirtualHost>
+
+# Then restart Apache in XAMPP Control Panel
+

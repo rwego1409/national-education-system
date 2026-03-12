@@ -1,0 +1,207 @@
+<x-app-layout>
+    <!-- Page Header -->
+    <div class="mb-8">
+        <div class="flex items-center justify-between">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">Create New Student</h1>
+                <p class="text-gray-600 mt-1">Add a new student to the system</p>
+            </div>
+            <a href="{{ route('students.index') }}" 
+               class="inline-flex items-center gap-2 px-4 py-2 text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg font-medium transition-colors">
+                <x-lucide-icon name="arrow-left" size="18" />
+                <span>Back to Students</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Form Card -->
+    <div class="bg-white rounded-xl shadow-soft border border-gray-100 overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-100 bg-gradient-to-r from-teal-50 to-teal-50/50">
+            <h2 class="text-lg font-semibold text-gray-900">Student Information</h2>
+        </div>
+        
+        <form method="POST" action="{{ route('students.store') }}" class="p-6 space-y-6">
+            @csrf
+
+            <!-- Personal Information -->
+            <div class="space-y-6">
+                <h3 class="text-lg font-semibold text-gray-900 border-b border-gray-200 pb-2">Personal Information</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <x-input-label for="name" :value="__('Full Name')" class="text-gray-700 font-medium mb-1.5" />
+                        <x-text-input id="name" 
+                                     class="block mt-1 w-full" 
+                                     type="text" 
+                                     name="name" 
+                                     :value="old('name')" 
+                                     required 
+                                     autofocus 
+                                     placeholder="Enter full name" />
+                        <x-input-error :messages="$errors->get('name')" class="mt-2" />
+                    </div>
+
+                    <div>
+                        <x-input-label for="email" :value="__('Email Address')" class="text-gray-700 font-medium mb-1.5" />
+                        <x-text-input id="email" 
+                                     class="block mt-1 w-full" 
+                                     type="email" 
+                                     name="email" 
+                                     :value="old('email')" 
+                                     required 
+                                     placeholder="Enter email address" />
+                        <x-input-error :messages="$errors->get('email')" class="mt-2" />
+                    </div>
+
+                    <div>
+                        <x-input-label for="dob" :value="__('Date of Birth')" class="text-gray-700 font-medium mb-1.5" />
+                        <x-text-input id="dob" 
+                                     class="block mt-1 w-full" 
+                                     type="date" 
+                                     name="dob" 
+                                     :value="old('dob')" />
+                        <x-input-error :messages="$errors->get('dob')" class="mt-2" />
+                    </div>
+
+                    <div>
+                        <x-input-label for="gender" :value="__('Gender')" class="text-gray-700 font-medium mb-1.5" />
+                        <select id="gender" 
+                                name="gender" 
+                                class="block mt-1 w-full border-gray-300 focus:border-teal-500 focus:ring-teal-500 rounded-lg shadow-sm">
+                            <option value="">Select Gender</option>
+                            <option value="M" {{ old('gender') == 'M' ? 'selected' : '' }}>Male</option>
+                            <option value="F" {{ old('gender') == 'F' ? 'selected' : '' }}>Female</option>
+                        </select>
+                        <x-input-error :messages="$errors->get('gender')" class="mt-2" />
+                    </div>
+
+                    <div>
+                        <x-input-label for="phone" :value="__('Phone Number')" class="text-gray-700 font-medium mb-1.5" />
+                        <x-text-input id="phone" 
+                                     class="block mt-1 w-full" 
+                                     type="text" 
+                                     name="phone" 
+                                     :value="old('phone')" 
+                                     placeholder="Enter phone number" />
+                        <x-input-error :messages="$errors->get('phone')" class="mt-2" />
+                    </div>
+
+                    <div>
+                        <x-input-label for="nida_number" :value="__('NIDA Number')" class="text-gray-700 font-medium mb-1.5" />
+                        <x-text-input id="nida_number" 
+                                     class="block mt-1 w-full" 
+                                     type="text" 
+                                     name="nida_number" 
+                                     :value="old('nida_number')" 
+                                     placeholder="Enter NIDA number" />
+                        <x-input-error :messages="$errors->get('nida_number')" class="mt-2" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Academic Information -->
+            <div class="space-y-6 pt-6 border-t border-gray-200">
+                <h3 class="text-lg font-semibold text-gray-900 border-b border-gray-200 pb-2">Academic Information</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <x-input-label for="school_id" :value="__('School')" class="text-gray-700 font-medium mb-1.5" />
+                        <select id="school_id" 
+                                name="school_id" 
+                                class="block mt-1 w-full border-gray-300 focus:border-teal-500 focus:ring-teal-500 rounded-lg shadow-sm"
+                                required>
+                            <option value="">Select School</option>
+                            @foreach($schools ?? [] as $school)
+                                <option value="{{ $school->id }}" {{ old('school_id', Auth::user()->scope?->school_id) == $school->id ? 'selected' : '' }}>
+                                    {{ $school->name }} ({{ $school->code ?? 'N/A' }})
+                                </option>
+                            @endforeach
+                        </select>
+                        <x-input-error :messages="$errors->get('school_id')" class="mt-2" />
+                    </div>
+
+                    <div>
+                        <x-input-label for="form" :value="__('Form/Class')" class="text-gray-700 font-medium mb-1.5" />
+                        <x-text-input id="form" 
+                                     class="block mt-1 w-full" 
+                                     type="text" 
+                                     name="form" 
+                                     :value="old('form')" 
+                                     placeholder="e.g., Form 1, Form 2" />
+                        <x-input-error :messages="$errors->get('form')" class="mt-2" />
+                    </div>
+
+                    <div>
+                        <x-input-label for="admission_number" :value="__('Admission Number')" class="text-gray-700 font-medium mb-1.5" />
+                        <x-text-input id="admission_number" 
+                                     class="block mt-1 w-full" 
+                                     type="text" 
+                                     name="admission_number" 
+                                     :value="old('admission_number')" 
+                                     placeholder="Enter admission number" />
+                        <x-input-error :messages="$errors->get('admission_number')" class="mt-2" />
+                    </div>
+
+                    <div>
+                        <x-input-label for="admission_date" :value="__('Admission Date')" class="text-gray-700 font-medium mb-1.5" />
+                        <x-text-input id="admission_date" 
+                                     class="block mt-1 w-full" 
+                                     type="date" 
+                                     name="admission_date" 
+                                     :value="old('admission_date')" />
+                        <x-input-error :messages="$errors->get('admission_date')" class="mt-2" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Disability Information -->
+            <div class="space-y-6 pt-6 border-t border-gray-200">
+                <h3 class="text-lg font-semibold text-gray-900 border-b border-gray-200 pb-2">Disability Information</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <x-input-label for="has_disability" :value="__('Has Disability?')" class="text-gray-700 font-medium mb-1.5" />
+                        <select id="has_disability" 
+                                name="has_disability" 
+                                class="block mt-1 w-full border-gray-300 focus:border-teal-500 focus:ring-teal-500 rounded-lg shadow-sm"
+                                onchange="toggleDisabilityField()">
+                            <option value="0" {{ old('has_disability', '0') == '0' ? 'selected' : '' }}>No</option>
+                            <option value="1" {{ old('has_disability') == '1' ? 'selected' : '' }}>Yes</option>
+                        </select>
+                    </div>
+
+                    <div id="disability_type_container" style="display: {{ old('has_disability') == '1' ? 'block' : 'none' }};">
+                        <x-input-label for="disability_type" :value="__('Disability Type')" class="text-gray-700 font-medium mb-1.5" />
+                        <x-text-input id="disability_type" 
+                                     class="block mt-1 w-full" 
+                                     type="text" 
+                                     name="disability_type" 
+                                     :value="old('disability_type')" 
+                                     placeholder="Enter disability type" />
+                        <x-input-error :messages="$errors->get('disability_type')" class="mt-2" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="flex items-center justify-end gap-3 pt-6 border-t border-gray-200">
+                <a href="{{ route('students.index') }}" 
+                   class="px-6 py-2.5 text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg font-medium transition-colors">
+                    Cancel
+                </a>
+                <x-primary-button>
+                    <x-lucide-icon name="save" size="18" class="mr-2" />
+                    Create Student
+                </x-primary-button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function toggleDisabilityField() {
+            const hasDisability = document.getElementById('has_disability');
+            const disabilityContainer = document.getElementById('disability_type_container');
+            disabilityContainer.style.display = hasDisability.value === '1' ? 'block' : 'none';
+        }
+    </script>
+</x-app-layout>

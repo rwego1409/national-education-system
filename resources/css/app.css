@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Alpine.js cloak to prevent flash of unstyled content */
+[x-cloak] {
+    display: none !important;
+}
+
+/* Sidebar collapsed state - HIDE ALL TEXT */
+#sidebar.sidebar-collapsed {
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* Hide header text */
+#sidebar.sidebar-collapsed .h-20 {
+    justify-content: center;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+}
+
+/* Hide ALL spans (text) */
+#sidebar.sidebar-collapsed span {
+    display: none !important;
+}
+
+/* Hide ALL details summaries text */
+#sidebar.sidebar-collapsed summary span {
+    display: none !important;
+}
+
+/* Hide section headers */
+#sidebar.sidebar-collapsed div[class*="px-4"][class*="py-2"][class*="text-xs"] {
+    display: none !important;
+}
+
+/* Hide chevron icons */
+#sidebar.sidebar-collapsed svg[class*="chevron"] {
+    display: none !important;
+}
+
+/* Center nav items */
+#sidebar.sidebar-collapsed nav {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* Center all links and buttons */
+#sidebar.sidebar-collapsed a,
+#sidebar.sidebar-collapsed button {
+    justify-content: center;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+}
+
+/* Hide details nested items */
+#sidebar.sidebar-collapsed details > div {
+    display: none !important;
+}
+
+/* Make details summary just show icon */
+#sidebar.sidebar-collapsed details summary {
+    justify-content: center;
+    padding: 0.75rem 0.5rem;
+}
+
+/* Hide footer text */
+#sidebar.sidebar-collapsed .border-t .px-2 {
+    display: none !important;
+}
+
+@layer base {
+    * {
+        @apply border-gray-200;
+    }
+    
+    body {
+        @apply bg-gray-50 text-gray-900 antialiased;
+    }
+}
+
+@layer components {
+    /* Modern Scrollbar */
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+    
+    .custom-scrollbar::-webkit-scrollbar-track {
+        @apply bg-gray-100 rounded-full;
+    }
+    
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        @apply bg-teal-300 rounded-full;
+    }
+    
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        @apply bg-teal-400;
+    }
+    
+    /* Glass morphism effect */
+    .glass {
+        @apply bg-white/80 backdrop-blur-md border border-white/20;
+    }
+    
+    /* Smooth transitions */
+    .transition-smooth {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    /* Hover lift effect */
+    .hover-lift {
+        @apply transition-transform duration-300 ease-out;
+    }
+    
+    .hover-lift:hover {
+        @apply -translate-y-1;
+    }
+    
+    /* Gradient text */
+    .gradient-text {
+        @apply bg-gradient-to-r from-teal-600 to-teal-800 bg-clip-text text-transparent;
+    }
+    
+    /* Card hover effect */
+    .card-hover {
+        @apply transition-all duration-300 hover:shadow-teal hover:shadow-lg;
+    }
+}

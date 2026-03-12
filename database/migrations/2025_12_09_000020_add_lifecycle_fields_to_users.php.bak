@@ -1,0 +1,76 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table('users', function (Blueprint $table) {
+            $table->enum('status', ['active','inactive','retired','deceased','terminated','graduated','transferred','archived'])
+                  ->default('active')
+                  ->after('email_verified_at')
+                  ->index();
+            $table->timestamp('status_changed_at')->nullable()->after('status');
+            $table->string('status_change_reason')->nullable()->after('status_changed_at');
+            $table->date('appointment_date')->nullable()->after('status_change_reason');
+            $table->date('expected_retirement_date')->nullable()->after('appointment_date')->index();
+            $table->boolean('is_pensionable')->default(false)->after('expected_retirement_date');
+            $table->date('graduation_date')->nullable()->after('is_pensionable');
+            $table->date('expected_graduation_date')->nullable()->after('graduation_date');
+            $table->string('role')->nullable()->after('expected_graduation_date')->index();
+            $table->string('tsc_number')->nullable()->unique()->after('role');
+            $table->string('check_number')->nullable()->after('tsc_number');
+            $table->string('nida_number')->nullable()->after('check_number')->index();
+            $table->date('dob')->nullable()->after('nida_number');
+            $table->string('gender')->nullable()->after('dob');
+            $table->string('phone')->nullable()->after('gender');
+            $table->string('disability_type')->nullable()->after('phone');
+            $table->unsignedBigInteger('current_school_id')->nullable()->after('disability_type')->index();
+            $table->unsignedBigInteger('region_id')->nullable()->after('current_school_id')->index();
+            $table->unsignedBigInteger('district_id')->nullable()->after('region_id')->index();
+            $table->unsignedBigInteger('ward_id')->nullable()->after('district_id')->index();
+            $table->jsonb('posting_history')->nullable()->after('ward_id');
+            $table->string('employment_type')->nullable()->after('posting_history');
+            $table->jsonb('specialization')->nullable()->after('employment_type');
+            $table->softDeletes();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('users', function (Blueprint $table) {
+            // SQLite doesn't support dropping multiple columns in one call
+            // Drop in reverse order of creation
+            if (Schema::hasColumn('users', 'specialization')) $table->dropColumn('specialization');
+            if (Schema::hasColumn('users', 'employment_type')) $table->dropColumn('employment_type');
+            if (Schema::hasColumn('users', 'posting_history')) $table->dropColumn('posting_history');
+            if (Schema::hasColumn('users', 'ward_id')) $table->dropColumn('ward_id');
+            if (Schema::hasColumn('users', 'district_id')) $table->dropColumn('district_id');
+            if (Schema::hasColumn('users', 'region_id')) $table->dropColumn('region_id');
+            if (Schema::hasColumn('users', 'current_school_id')) $table->dropColumn('current_school_id');
+            if (Schema::hasColumn('users', 'disability_type')) $table->dropColumn('disability_type');
+            if (Schema::hasColumn('users', 'phone')) $table->dropColumn('phone');
+            if (Schema::hasColumn('users', 'gender')) $table->dropColumn('gender');
+            if (Schema::hasColumn('users', 'dob')) $table->dropColumn('dob');
+            if (Schema::hasColumn('users', 'nida_number')) $table->dropColumn('nida_number');
+            if (Schema::hasColumn('users', 'check_number')) $table->dropColumn('check_number');
+            if (Schema::hasColumn('users', 'tsc_number')) $table->dropColumn('tsc_number');
+            if (Schema::hasColumn('users', 'role')) $table->dropColumn('role');
+            if (Schema::hasColumn('users', 'expected_graduation_date')) $table->dropColumn('expected_graduation_date');
+            if (Schema::hasColumn('users', 'graduation_date')) $table->dropColumn('graduation_date');
+            if (Schema::hasColumn('users', 'is_pensionable')) $table->dropColumn('is_pensionable');
+            if (Schema::hasColumn('users', 'expected_retirement_date')) $table->dropColumn('expected_retirement_date');
+            if (Schema::hasColumn('users', 'appointment_date')) $table->dropColumn('appointment_date');
+            if (Schema::hasColumn('users', 'status_change_reason')) $table->dropColumn('status_change_reason');
+            if (Schema::hasColumn('users', 'status_changed_at')) $table->dropColumn('status_changed_at');
+            if (Schema::hasColumn('users', 'status')) $table->dropColumn('status');
+            
+            if (Schema::hasColumn('users', 'deleted_at')) {
+                $table->dropSoftDeletes();
+            }
+        });
+    }
+};
